@@ -1,0 +1,168 @@
+Elliptic Curve Cryptography Demo
+--------------------------------
+Curve: y^2 = x^3 + 2x + 2 (mod 17)
+
+Test 1: (5, 1)
+Valid point: true
+
+Test 2: (1, 1)
+Valid point: false
+
+Test 3: Point at infinity
+Valid point: true
+
+Modular Arithmetic Tests
+------------------------
+mod(20) = 3
+mod(-3) = 14
+mod(34) = 0
+mod(-20) = 14
+mod(0) = 0
+mod(16) = 16
+mod(17) = 0
+
+Modular Inverse Tests
+---------------------
+modInverse(5) = 7
+modInverse(3) = 6
+modInverse(2) = 9
+modInverse(16) = 16
+modInverse(-3) = 11
+
+All nonzero inverses valid: true
+Zero inverse test: PASS
+Error: Modular inverse does not exist.
+
+Point Addition and Doubling Tests
+---------------------------------
+G + G = (6, 3)
+Doubling test: PASS
+
+G + 2G = (10, 6)
+Addition test: PASS
+
+G + Infinity = (5, 1)
+Identity test: PASS
+
+G + (-G) = Point at infinity
+Inverse point test: PASS
+
+Curve validation test: PASS
+Invalid point test: PASS
+
+Scalar Multiplication Tests
+---------------------------
+0G = Point at infinity
+Zero scalar test: PASS
+
+1G = (5, 1)
+Identity scalar test: PASS
+
+5G = (9, 16)
+Known result test: PASS
+
+19G = Point at infinity
+Generator order test: PASS
+
+Naive vs. double-and-add comparison: PASS
+Negative scalar test: PASS
+
+Generator Multiplication Table
+------------------------------
+0G = Point at infinity
+1G = (5, 1)
+2G = (6, 3)
+3G = (10, 6)
+4G = (3, 1)
+5G = (9, 16)
+6G = (16, 13)
+7G = (0, 6)
+8G = (13, 7)
+9G = (7, 6)
+10G = (7, 11)
+11G = (13, 10)
+12G = (0, 11)
+13G = (16, 4)
+14G = (9, 1)
+15G = (3, 16)
+16G = (10, 11)
+17G = (6, 14)
+18G = (5, 16)
+19G = Point at infinity
+
+===============================
+ECDH KEY EXCHANGE TESTS
+===============================
+
+Test Case 1
+
+ECDH Key Exchange Demonstration
+-------------------------------
+Alice's private key: 5
+Bob's private key: 7
+
+Alice's public key: (9, 16)
+Bob's public key: (0, 6)
+
+Exchanging public keys...
+
+Alice's shared secret: (10, 11)
+Bob's shared secret: (10, 11)
+
+Shared secrets match: true
+Key exchange: SUCCESS
+
+Test Case 2
+
+ECDH Key Exchange Demonstration
+-------------------------------
+Alice's private key: 3
+Bob's private key: 8
+
+Alice's public key: (10, 6)
+Bob's public key: (13, 7)
+
+Exchanging public keys...
+
+Alice's shared secret: (9, 16)
+Bob's shared secret: (9, 16)
+
+Shared secrets match: true
+Key exchange: SUCCESS
+
+ECDH Test Summary
+-----------------
+Test Case 1: PASS
+Test Case 2: PASS
+All ECDH tests: PASS
+
+Key Validation Tests
+--------------------
+Zero private key test: PASS
+Out-of-range private key test: PASS
+Invalid public key test: PASS
+Infinity public key test: PASS
+
+Exhaustive ECDH Tests
+---------------------
+Total test cases: 324
+Passed: 324
+Failed: 0
+Exhaustive test result: PASS
+
+Algorithm Performance Comparison
+================================
+Repetitions per algorithm: 100
+Time unit: microseconds
+
+Scalar    Naive Ops   Fast Ops    Naive Time     Fast Time      Speedup     Match
+-----------------------------------------------------------------------------------
+10        10          5           0.709          0.216          3.281       PASS
+100       100         9           6.738          0.533          12.632      PASS
+1000      1000        15          52.833         1.355          38.982      PASS
+10000     10000       18          495.258        0.774          640.208     PASS
+100000    100000      22          4766.133       0.933          5109.381    PASS
+
+Benchmark checksum: 19800
+
+Note: Execution times vary depending on hardware and compiler settings.
